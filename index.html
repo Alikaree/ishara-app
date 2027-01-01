@@ -83,19 +83,37 @@ summary{cursor:pointer;font-weight:700}
 <section id="p1">
 <div class="grid">
 <div class="stage">
-<svg id="av" viewBox="0 0 300 330" role="img" aria-label="شخصية تؤدي الإشارة">
+<svg id="av" viewBox="0 0 300 330" role="img" aria-label="شخص يؤدي الإشارة">
+<defs>
+<radialGradient id="skinG" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#e8b08a"/><stop offset=".7" stop-color="#d99a72"/><stop offset="1" stop-color="#c3845f"/></radialGradient>
+<radialGradient id="faceG" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#ebb58f"/><stop offset=".75" stop-color="#d99a72"/><stop offset="1" stop-color="#bf805c"/></radialGradient>
+<linearGradient id="shirtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ec"/><stop offset="1" stop-color="#e3dace"/></linearGradient>
+</defs>
 <rect width="300" height="330" fill="#0f4c5c"/>
 <circle cx="150" cy="300" r="190" fill="#135e6f"/>
-<path d="M70 330 Q74 176 112 164 Q150 152 188 164 Q226 176 230 330Z" fill="var(--shirt)"/><path d="M132 160 L150 184 L168 160" fill="none" stroke="var(--shirt2)" stroke-width="4" stroke-linejoin="round"/>
-<rect x="138" y="128" width="24" height="26" rx="8" fill="var(--skin2)"/>
-<circle cx="150" cy="92" r="40" fill="var(--skin)"/>
-<path d="M110 86 Q114 46 150 48 Q188 46 190 86 Q178 64 150 66 Q122 64 110 86Z" fill="#2b1d16"/>
-<ellipse cx="136" cy="94" rx="5" ry="6" fill="#13262b"/><ellipse cx="164" cy="94" rx="5" ry="6" fill="#13262b"/><circle cx="138" cy="92" r="1.6" fill="#fff"/><circle cx="166" cy="92" r="1.6" fill="#fff"/>
-<path id="browR" d="M126 80 Q136 75 145 79" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/><path id="browL" d="M155 79 Q164 75 174 80" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<path id="mouth" d="M138 112 Q150 120 162 112" stroke="#8a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path id="armR" stroke="var(--shirt2)" stroke-width="22" stroke-linecap="round" fill="none"/>
-<path id="armL" stroke="var(--shirt2)" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M62 330 Q64 184 104 168 Q128 158 150 158 Q172 158 196 168 Q236 184 238 330Z" fill="url(#shirtG)"/>
+<path d="M104 168 Q92 190 90 230 M196 168 Q208 190 210 230" stroke="#d2c7b6" stroke-width="2" fill="none"/>
+<path d="M130 156 L150 186 L170 156" fill="#efe7da" stroke="#cbbfad" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M137 124 L137 152 Q150 164 163 152 L163 124 Z" fill="#c68762"/>
+<path d="M137 140 Q150 150 163 140" stroke="#a9694a" stroke-width="2" fill="none" opacity=".6"/>
+<ellipse cx="109" cy="94" rx="7" ry="11" fill="#cf8f68"/><ellipse cx="191" cy="94" rx="7" ry="11" fill="#cf8f68"/>
+<path d="M110 90 Q110 46 150 44 Q190 46 190 90 Q190 124 168 136 Q150 146 132 136 Q110 124 110 90Z" fill="url(#faceG)"/>
+<path d="M107 92 Q104 40 150 36 Q198 38 193 92 Q188 66 178 58 Q160 66 132 62 Q116 66 107 92Z" fill="#2b1d16"/>
+<path d="M118 118 Q124 138 150 142 Q176 138 182 118 Q176 128 150 130 Q124 128 118 118Z" fill="#2b1d16" opacity=".85"/>
+<ellipse cx="135" cy="93" rx="7.5" ry="5" fill="#fff"/><ellipse cx="165" cy="93" rx="7.5" ry="5" fill="#fff"/>
+<circle cx="136" cy="93" r="4" fill="#4a2c1d"/><circle cx="166" cy="93" r="4" fill="#4a2c1d"/>
+<circle cx="136" cy="93" r="2" fill="#13262b"/><circle cx="166" cy="93" r="2" fill="#13262b"/>
+<circle cx="137.4" cy="91.6" r="1.2" fill="#fff"/><circle cx="167.4" cy="91.6" r="1.2" fill="#fff"/>
+<path d="M127 90 Q135 86 143 90 M157 90 Q165 86 173 90" stroke="#3a2418" stroke-width="1.2" fill="none"/>
+<path id="browR" d="M125 80 Q135 74 145 78" stroke="#2b1d16" stroke-width="4" fill="none" stroke-linecap="round"/><path id="browL" d="M155 78 Q165 74 175 80" stroke="#2b1d16" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M150 96 Q147 108 143 111 Q150 115 157 111 Q153 108 150 96" fill="#c98560" opacity=".8"/>
+<path id="mouth" d="M140 122 Q150 127 160 122" stroke="#8a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path id="armR" stroke="#e6ddcf" stroke-width="24" stroke-linecap="round" fill="none"/>
+<path id="armL" stroke="#e6ddcf" stroke-width="24" stroke-linecap="round" fill="none"/>
 <g id="handR"></g><g id="handL"></g>
+<g id="zoomBox"><rect x="222" y="8" width="72" height="106" rx="12" fill="#ffffff" stroke="#ff6b4a" stroke-width="2"/>
+<text x="258" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c5c">شكل اليد</text>
+<g id="handZ" transform="translate(258,82) scale(0.76)"></g></g>
 </svg>
 <video id="gv" class="gv" playsinline muted hidden></video>
 <div class="cap" id="cap">اكتب أو تكلّم<small>ثم اضغط «اعرض بالإشارة»</small></div>
@@ -172,7 +190,7 @@ summary{cursor:pointer;font-weight:700}
 {
 const $=i=>document.getElementById(i);
 const SH={R:[112,168],L:[188,168]};
-const REST={R:[96,262],L:[204,262]};
+const REST={R:[96,250],L:[204,250]};
 const F=[1,1,1,1,1];
 
 // placeholder signs (not verified Iraqi Sign Language).
@@ -237,29 +255,54 @@ function parse(text){
 
 // ---- avatar ----
 const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+// Detailed hand: each finger has an open shape (two joints and a nail) and a closed shape (knuckle and curled tip), crossfaded.
+function fingerOpen(h){const w=5.2;return `M${-w} 2 L${-w} ${-h+w} Q${-w} ${-h} 0 ${-h} Q${w} ${-h} ${w} ${-h+w} L${w} 2 Z`;}
 function mkHand(g,flip){
- const palm=document.createElementNS(NS,'rect');
- palm.setAttribute('x',-21.5);palm.setAttribute('y',-17);palm.setAttribute('width',43);palm.setAttribute('height',38);palm.setAttribute('rx',13);palm.setAttribute('fill','var(--skin)');palm.setAttribute('stroke','var(--nail)');palm.setAttribute('stroke-width','1.5');
- g.appendChild(palm);
+ const sg=flip?-1:1;
  const fingers=[];
- const xs=[-15,-5,5,15];
- const th=document.createElementNS(NS,'rect');
- th.setAttribute('x',-4.5);th.setAttribute('y',-26);th.setAttribute('width',9);th.setAttribute('height',26);th.setAttribute('rx',4.5);th.setAttribute('fill','var(--skin)');th.setAttribute('stroke','var(--nail)');th.setAttribute('stroke-width','1.5');
- const tg=document.createElementNS(NS,'g');tg.appendChild(th);g.appendChild(tg);
- fingers.push({g:tg,base:`translate(${flip?-21:21},4) rotate(${flip?-55:55})`});
- xs.forEach((x,i)=>{
-  const r=document.createElementNS(NS,'rect');
-  const h=[29,33,31,24][i];
-  r.setAttribute('x',-4.5);r.setAttribute('y',-h);r.setAttribute('width',9);r.setAttribute('height',h);r.setAttribute('rx',4.5);r.setAttribute('fill','var(--skin)');
-  r.setAttribute('stroke','var(--nail)');r.setAttribute('stroke-width','1.5');
-  const fg=document.createElementNS(NS,'g');fg.appendChild(r);g.appendChild(fg);
-  fingers.push({g:fg,base:`translate(${flip?-x:x},-15)`});
+ const xs=[-15.5,-5.2,5.2,15.5],hs=[37,42,39,30];
+ const back=el('g',{},g),mid=el('g',{},g),front=el('g',{},g);
+ // wrist
+ el('rect',{x:-15,y:22,width:30,height:16,rx:6,fill:'var(--skin2)',stroke:'var(--nail)','stroke-width':1.2},back);
+ xs.forEach((x0,i)=>{
+  const x=-x0*sg,h=hs[i]; // index finger sits next to the thumb
+  const og=el('g',{},back);
+  el('path',{d:fingerOpen(h),fill:'url(#skinG)',stroke:'var(--nail)','stroke-width':1.3,'stroke-linejoin':'round'},og);
+  el('path',{d:`M-3.2 ${(-h*0.36).toFixed(1)} Q0 ${(-h*0.36+1.6).toFixed(1)} 3.2 ${(-h*0.36).toFixed(1)} M-3.2 ${(-h*0.66).toFixed(1)} Q0 ${(-h*0.66+1.4).toFixed(1)} 3.2 ${(-h*0.66).toFixed(1)}`,stroke:'#8d4a36','stroke-width':.9,fill:'none',opacity:.55},og);
+  el('ellipse',{cx:0,cy:(-h+6.2).toFixed(1),rx:3.3,ry:4,fill:'#f6cdb6',stroke:'#c98d72','stroke-width':.7},og);
+  const cg=el('g',{},front);
+  el('path',{d:'M-5.2 -14 Q-5.2 -20 0 -20 Q5.2 -20 5.2 -14 L5.2 -8 L-5.2 -8 Z',fill:'var(--skin)',stroke:'var(--nail)','stroke-width':1.2},cg);
+  el('path',{d:'M-5 -8 Q-5 4 0 4 Q5 4 5 -8 Z',fill:'var(--skin2)',stroke:'var(--nail)','stroke-width':1.2},cg);
+  el('path',{d:'M-3 -12 Q0 -10.5 3 -12',stroke:'#8d4a36','stroke-width':.9,fill:'none',opacity:.6},cg);
+  fingers[i+1]={open:og,closed:cg,base:`translate(${x},-17)`};
  });
+ // palm (drawn over the finger roots)
+ el('path',{d:'M-21 -16 Q-21 -21 -15 -21 L15 -21 Q21 -21 21 -16 L20 14 Q18 26 6 27 L-6 27 Q-18 26 -20 14 Z',fill:'url(#skinG)',stroke:'var(--nail)','stroke-width':1.4},mid);
+ el('path',{d:`M${-13*sg} 0 Q0 9 ${14*sg} -3 M${-12*sg} 10 Q${-2*sg} 15 ${6*sg} 20`,stroke:'#8d4a36','stroke-width':1,fill:'none',opacity:.35},mid);
+ // thumb: out to the side when open, across the palm when closed
+ const to=el('g',{},back);
+ el('path',{d:fingerOpen(28),fill:'url(#skinG)',stroke:'var(--nail)','stroke-width':1.3},to);
+ el('path',{d:'M-3.2 -12 Q0 -10.5 3.2 -12',stroke:'#8d4a36','stroke-width':.9,fill:'none',opacity:.55},to);
+ el('ellipse',{cx:0,cy:-21.5,rx:3.3,ry:4,fill:'#f6cdb6',stroke:'#c98d72','stroke-width':.7},to);
+ const tc=el('g',{},front);
+ el('path',{d:`M${18*sg} 14 Q${18*sg} 5 ${8*sg} 5 L${-7*sg} 5 Q${-12*sg} 5 ${-12*sg} 10 Q${-12*sg} 15 ${-7*sg} 15 L${8*sg} 15 Z`,fill:'var(--skin)',stroke:'var(--nail)','stroke-width':1.2},tc);
+ el('ellipse',{cx:-8*sg,cy:10,rx:2.8,ry:3.2,fill:'#f6cdb6',stroke:'#c98d72','stroke-width':.6},tc);
+ fingers[0]={open:to,closed:tc,base:`translate(${19*sg},10) rotate(${52*sg})`};
  return fingers;
+}
+function setFinger(fi,f){
+ const o=Math.max(0,Math.min(1,(f-0.3)/0.45));
+ fi.open.setAttribute('transform',`${fi.base} scale(1,${(0.55+0.45*f).toFixed(2)})`);
+ fi.open.setAttribute('opacity',o.toFixed(2));
+ if(fi.closedT===undefined)fi.closedT=fi.base.includes('rotate')?'':fi.base;
+ fi.closed.setAttribute('transform',fi.closedT);
+ fi.closed.setAttribute('opacity',(1-o).toFixed(2));
 }
 const H={R:{g:$('handR'),pos:[...REST.R],tgt:[...REST.R],f:[1,1,1,1,1].map(()=>1),ft:[1,1,1,1,1]},
          L:{g:$('handL'),pos:[...REST.L],tgt:[...REST.L],f:[1,1,1,1,1].map(()=>1),ft:[1,1,1,1,1]}};
 H.R.fingers=mkHand(H.R.g,false);H.L.fingers=mkHand(H.L.g,true);
+const ZF=mkHand($('handZ'),false);
 let motion=null,mStart=0,mDur=1200;
 
 function off(side,t,p){
@@ -278,35 +321,36 @@ function off(side,t,p){
  if(m==='pull'&&side==='R')return [-6*p,30*p];
  return [0,0];
 }
+const HS=1.38; // hand scale
+const spread=([x,y])=>[150+(x-150)*1.32,y+28];
 function draw(now){
  const t=now/1000,p=Math.min(1,(now-mStart)/mDur);
  for(const side of ['R','L']){
   const h=H[side];
   h.pos[0]+=(h.tgt[0]-h.pos[0])*.2;h.pos[1]+=(h.tgt[1]-h.pos[1])*.2;
   const [dx,dy]=off(side,t,p);
-  const x=h.pos[0]+dx,y=h.pos[1]+dy;
-  h.g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
+  const [x,y]=spread([h.pos[0]+dx,h.pos[1]+dy]);
+  h.g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${HS})`);
   h.fingers.forEach((fi,i)=>{
    let tg=h.ft[i];
    if(motion==='wiggle')tg=0.55+0.45*Math.sin(t*12+i);
    h.f[i]+=(tg-h.f[i])*.25;
-   fi.g.setAttribute('transform',`${fi.base} scale(1,${(0.28+0.72*h.f[i]).toFixed(2)})`);
+   setFinger(fi,h.f[i]);
+   if(side==='R')setFinger(ZF[i],h.f[i]);
   });
   const [sx,sy]=SH[side];
-  const ex=sx+(side==='R'?-28:28),ey=sy+70;
-  $(side==='R'?'armR':'armL').setAttribute('d',`M${sx} ${sy} Q${ex} ${ey} ${x.toFixed(1)} ${(y+14).toFixed(1)}`);
+  const ex=sx+(side==='R'?-34:34),ey=sy+72;
+  $(side==='R'?'armR':'armL').setAttribute('d',`M${sx} ${sy} Q${ex} ${ey} ${x.toFixed(1)} ${(y+34*HS*0.85).toFixed(1)}`);
  }
  requestAnimationFrame(draw);
 }
-requestAnimationFrame(draw);
-
 function pose(R,L,rf,lf,m){
  H.R.tgt=[...R];H.L.tgt=[...L];H.R.ft=[...rf];H.L.ft=[...lf];motion=m||null;mStart=performance.now();
 }
 function face(f){
  const up=f==='q'?-5:0;
  $('browR').setAttribute('transform',`translate(0,${up})`);$('browL').setAttribute('transform',`translate(0,${up})`);
- $('mouth').setAttribute('d',f==='q'?'M142 113 Q150 106 158 113 Q150 121 142 113':f==='smile'?'M136 110 Q150 124 164 110':'M140 113 Q150 117 160 113');
+ $('mouth').setAttribute('d',f==='q'?'M143 123 Q150 116 157 123 Q150 130 143 123':f==='smile'?'M137 120 Q150 133 163 120':'M140 122 Q150 127 160 122');
 }
 function rest(){pose(REST.R,REST.L,F,F,null);face('');}
 function numPose(n){
