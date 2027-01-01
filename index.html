@@ -344,6 +344,7 @@ function draw(now){
  }
  requestAnimationFrame(draw);
 }
+requestAnimationFrame(draw);
 function pose(R,L,rf,lf,m){
  H.R.tgt=[...R];H.L.tgt=[...L];H.R.ft=[...rf];H.L.ft=[...lf];motion=m||null;mStart=performance.now();
 }
