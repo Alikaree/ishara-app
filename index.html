@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج تطبيق الإشارة</title>
+<meta name="claude:search" content="نموذج أول لتطبيق تواصل بين الصم والسامعين بالعربية. يكتب السامع أو يتكلم فتؤدي شخصية مرسومة إشارات تجريبية للأرقام وجمل البيع، ويرفع الأصم أصابعه أمام الكاميرا أو يضغط جملاً جاهزة فينطقها التطبيق. صفحة بخلفية خضراء داكنة وبطاقات رملية، شبيهة بتطبيقات الترجمة ولغة الإشارة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#0d1c20);--card:light-dark(#fffdf8,#14292f);--ink:light-dark(#13262b,#eaf2f1);--muted:light-dark(#53666b,#9db3b5);
+--deep:#0f4c5c;--deep2:light-dark(#0f4c5c,#0a3540);--accent:#ff6b4a;--line:light-dark(#e2d9c8,#24414a);--skin:#d99a72;--skin2:#bd805d;--nail:#713f32;--shirt:#f4efe6;--shirt2:#d9cfbd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep2);color:#f4efe6;padding:22px 16px 18px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:#cfe3e2;max-width:60ch}
+.note{background:light-dark(#fff1ec,#3a1f19);border-inline-start:5px solid var(--accent);padding:10px 14px;margin:16px 0;border-radius:8px;font-size:15px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.tabs button{flex:1 1 240px;min-height:96px;text-align:start;padding:14px 18px;border-radius:18px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.tabs b{font-size:21px}.tabs span{font-weight:400;font-size:15px;opacity:.85}
+.tabs button.on{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:46px;border-radius:12px;border:2px solid var(--deep);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.on,button.main{background:var(--deep);color:#fff}
+button.hot{background:var(--accent);border-color:var(--accent);color:#1b0d08}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stage{background:var(--deep);border-radius:16px;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:60vh}
+.gv{position:absolute;inset:0;width:100%;height:calc(100% - 62px);object-fit:contain;background:#0f4c5c}
+.cap{position:absolute;inset-inline:0;bottom:0;background:rgba(6,30,36,.82);color:#fff;text-align:center;padding:10px 12px;font-size:clamp(22px,4vw,34px);font-weight:700;min-height:62px}
+.cap small{display:block;font-size:13px;font-weight:400;color:#bfe0dd}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1 1 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+.chip.sign{background:light-dark(#e3f0ee,#1c3a40)}
+.chip.skip{color:var(--muted);text-decoration:line-through}
+.chip.now{background:#fff0eb;color:#17343b;border:2px solid #c7472b;font-weight:700}
+.chip.done{background:light-dark(#dcebe7,#1d4a42);color:light-dark(#174c40,#cdeee6)}
+.chip{min-height:36px;display:inline-flex;align-items:center}
+.muted{color:var(--muted);font-size:14px}
+.cam{position:relative;background:#06161a;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cstat{position:absolute;top:10px;inset-inline-start:10px;background:#fff;color:#17343b;font-weight:700;padding:6px 12px;border-radius:10px;z-index:2}
+.cam .msg{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3e2;text-align:center;padding:20px}
+.big{font-size:64px;font-weight:700;line-height:1;color:var(--deep);text-align:center;margin:6px 0}
+:root:not([data-theme=light]) .big{color:light-dark(var(--deep),#7fd3d0)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.tiles button{min-height:64px;font-size:17px}
+.sentence{min-height:56px;font-size:22px;font-weight:700;padding:10px 12px;border-radius:10px;background:var(--bg);border:2px dashed var(--line)}
+details{margin:22px 0 40px}
+summary{cursor:pointer;font-weight:700}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>نموذج تطبيق الإشارة</h1>
+<p>نسخة أولى للتجربة: السامع يتكلم فيرى الأصم الإشارة، والأصم يشير بأصابعه أو يضغط جملة فيسمعها السامع.</p>
+</div></header>
+
+<main class="wrap">
+<div class="note"><b>تنبيه مهم:</b> هذه الإشارات تجريبية وتوضيحية فقط، وليست إشارات موثّقة للغة الإشارة العراقية. لم يراجعها قاموس الإشارة العراقي ولا مؤدّون صمّ بعد.</div>
+
+<div class="tabs" role="tablist">
+<button id="tab1" class="on" role="tab" aria-selected="true"><b>أنا أتكلم</b><span>اكتب أو تكلّم، فتظهر الإشارات التوضيحية</span></button>
+<button id="tab2" role="tab" aria-selected="false"><b>أنا أعبّر</b><span>الأرقام بالأصابع أو عبارة جاهزة، فتُنطق بصوت</span></button>
+</div>
+
+<section id="p1">
+<div class="grid">
+<div class="stage">
+<svg id="av" viewBox="0 0 300 330" role="img" aria-label="شخصية تؤدي الإشارة">
+<rect width="300" height="330" fill="#0f4c5c"/>
+<circle cx="150" cy="300" r="190" fill="#135e6f"/>
+<path d="M70 330 Q74 176 112 164 Q150 152 188 164 Q226 176 230 330Z" fill="var(--shirt)"/><path d="M132 160 L150 184 L168 160" fill="none" stroke="var(--shirt2)" stroke-width="4" stroke-linejoin="round"/>
+<rect x="138" y="128" width="24" height="26" rx="8" fill="var(--skin2)"/>
+<circle cx="150" cy="92" r="40" fill="var(--skin)"/>
+<path d="M110 86 Q114 46 150 48 Q188 46 190 86 Q178 64 150 66 Q122 64 110 86Z" fill="#2b1d16"/>
+<ellipse cx="136" cy="94" rx="5" ry="6" fill="#13262b"/><ellipse cx="164" cy="94" rx="5" ry="6" fill="#13262b"/><circle cx="138" cy="92" r="1.6" fill="#fff"/><circle cx="166" cy="92" r="1.6" fill="#fff"/>
+<path id="browR" d="M126 80 Q136 75 145 79" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/><path id="browL" d="M155 79 Q164 75 174 80" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path id="mouth" d="M138 112 Q150 120 162 112" stroke="#8a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path id="armR" stroke="var(--shirt2)" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path id="armL" stroke="var(--shirt2)" stroke-width="22" stroke-linecap="round" fill="none"/>
+<g id="handR"></g><g id="handL"></g>
+</svg>
+<video id="gv" class="gv" playsinline muted hidden></video>
+<div class="cap" id="cap">اكتب أو تكلّم<small>ثم اضغط «اعرض بالإشارة»</small></div>
+</div>
+
+<div class="card">
+<label for="said">ماذا تريد أن تقول للأصم؟</label>
+<input type="text" id="said" value="حسابك 5 وعندك خصم اليوم فيصبح 3">
+<div class="row">
+<button class="main" id="play">اعرض بالإشارة</button>
+<button id="mic" hidden>تكلّم</button>
+<button id="stop">إيقاف</button>
+</div>
+<p class="muted" id="micMsg"></p>
+<div class="row" style="align-items:center">
+<label for="speed" style="margin:0;flex:0 0 auto">السرعة</label>
+<input type="range" id="speed" min="0.6" max="1.6" step="0.1" value="1" style="flex:1 1 140px">
+</div>
+<div class="chips" id="chips"></div>
+<p class="muted">الكلمات المشطوبة لا إشارة لها بعد في هذا النموذج. الأرقام فوق 10 تُعرض رقماً رقماً.</p>
+<div class="row">
+<button class="hot" id="demo">حوار تجريبي كامل</button>
+<button class="ex" data-t="مرحبا، كم الحساب؟">مثال: كم الحساب</button>
+<button class="ex" data-t="الحساب 7 دينار، شكرا">مثال: 7 دنانير</button>
+<button class="ex" data-t="نعم عندك خصم اليوم">مثال: خصم</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="p2" hidden>
+<div class="grid">
+<div>
+<div class="cam" id="camBox">
+<video id="vid" playsinline muted></video>
+<canvas id="cv"></canvas>
+<div class="cstat" id="cstat" hidden>جاهز</div>
+<div class="msg" id="camMsg">اضغط «شغّل الكاميرا»، ثم ارفع أصابعك أمامها لتُظهر رقماً من 0 إلى 10.</div>
+</div>
+<div class="row"><button class="main" id="camOn">شغّل الكاميرا</button><button id="camOff" disabled>أوقف الكاميرا</button></div>
+<p class="muted">هذا تعبير بالأرقام باستخدام الأصابع، وليس تعرّفاً على لغة الإشارة. أبقِ يدك ثابتة ثانية واحدة فيُضاف الرقم إلى الجملة، واقبض يدك لإظهار الصفر. الصورة تبقى في جهازك ولا تُسجَّل ولا تُرسل.</p>
+</div>
+
+<div class="card">
+<div class="muted">الرقم الذي تعدّه الكاميرا من أصابعك</div>
+<div class="big" id="num">–</div>
+<div class="bar"><i id="hold"></i></div>
+<label style="margin-top:14px">أو اختر جملة جاهزة</label>
+<div class="tiles" id="tiles"></div>
+<label for="sent" style="margin-top:14px">الجملة التي ستُنطق (يمكنك تعديلها قبل النطق)</label>
+<div class="sentence" id="sent" aria-live="polite" contenteditable="true" role="textbox" aria-label="الجملة التي ستُنطق"></div>
+<div class="row">
+<button class="hot" id="say">انطق الجملة</button>
+<button id="back">احذف آخر كلمة</button>
+<button id="clear">امسح</button>
+</div>
+<p class="muted" id="ttsMsg"></p>
+</div>
+</div>
+</section>
+
+<details>
+<summary>ما الذي يعمل وما الذي لم يُبنَ بعد</summary>
+<ul>
+<li>يعمل: تحويل النص أو الكلام إلى إشارات تجريبية للأرقام 0–10 ونحو 12 كلمة للبيع والشراء، والتعرف على عدد الأصابع المرفوعة بالكاميرا، والجمل الجاهزة مع نطقها.</li>
+<li>لم يُبنَ بعد: إشارات حقيقية من قاموس لغة الإشارة العراقية، والتعرف على إشارات الكلمات بالكاميرا، وشخصية متحركة كاملة.</li>
+<li>الخطوة التالية: تسجيل إشارات صمّ عراقيين حقيقيين واستبدال الحركات المؤقتة بها.</li>
+<li>كل شيء يعمل داخل المتصفح، ولا تُرسل صورة الكاميرا إلى أي مكان.</li>
+</ul>
+</details>
+</main>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i);
+const SH={R:[112,168],L:[188,168]};
+const REST={R:[96,262],L:[204,262]};
+const F=[1,1,1,1,1];
+
+// placeholder signs (not verified Iraqi Sign Language).
+// To use a real recording later, add video:'signs/hisab.mp4' to an entry; the stage then plays the clip instead of the drawn gesture.
+const SIGNS={
+ hisab:{ar:'حساب',R:[165,215],L:[140,228],rf:[0,1,0,0,0],lf:[1,1,1,1,1],m:'write'},
+ khasm:{ar:'خصم',R:[120,190],L:[180,190],rf:F,lf:F,m:'downR'},
+ yawm:{ar:'اليوم',R:[122,215],L:[178,215],rf:[0,1,0,0,0],lf:[0,1,0,0,0],m:'bounce'},
+ yusbih:{ar:'يصبح',R:[175,200],L:[125,215],rf:F,lf:[0,0,0,0,0],m:'sweep'},
+ dinar:{ar:'دينار',R:[118,195],L:REST.L,rf:[1,1,1,0,0],lf:F,m:'rub'},
+ shukran:{smile:1,ar:'شكراً',R:[150,128],L:REST.L,rf:F,lf:F,m:'forward'},
+ marhaba:{smile:1,ar:'مرحباً',R:[100,110],L:REST.L,rf:F,lf:F,m:'wave'},
+ kam:{q:1,ar:'كم؟',R:[118,200],L:[182,200],rf:F,lf:F,m:'wiggle'},
+ naam:{ar:'نعم',R:[120,190],L:REST.L,rf:[0,0,0,0,0],lf:F,m:'nod'},
+ la:{ar:'لا',R:[118,180],L:REST.L,rf:[0,1,0,0,0],lf:F,m:'wag'},
+ anta:{ar:'أنت',R:[150,205],L:REST.L,rf:[0,1,0,0,0],lf:F,m:'point'},
+ urid:{ar:'أريد',R:[140,200],L:REST.L,rf:F,lf:F,m:'pull'}
+};
+const WORDS={
+ 'حساب':'hisab','حسابك':'hisab','الحساب':'hisab','حسابه':'hisab','الفاتوره':'hisab','فاتوره':'hisab',
+ 'خصم':'khasm','الخصم':'khasm','تخفيض':'khasm',
+ 'اليوم':'yawm','يوم':'yawm',
+ 'يصبح':'yusbih','يصير':'yusbih','صار':'yusbih','تصبح':'yusbih','يكون':'yusbih',
+ 'دينار':'dinar','دنانير':'dinar','الف':'dinar',
+ 'شكرا':'shukran','مشكور':'shukran',
+ 'مرحبا':'marhaba','هلا':'marhaba','السلام':'marhaba',
+ 'كم':'kam','بكم':'kam',
+ 'نعم':'naam','اي':'naam','ايه':'naam','لا':'la','كلا':'la',
+ 'انت':'anta','انتي':'anta','اريد':'urid','ابي':'urid','احتاج':'urid'
+};
+const NUMW={'صفر':0,'واحد':1,'واحده':1,'اثنين':2,'اثنان':2,'ثنين':2,'ثلاث':3,'ثلاثه':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'ثمانيه':8,'ثمنيه':8,'تسع':9,'تسعه':9,'عشر':10,'عشره':10};
+
+const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+function lookup(w){
+ if(w in WORDS)return {k:WORDS[w]};
+ if(w in NUMW)return {n:NUMW[w]};
+ for(const p of ['و','ف','ب','ال','وال','فال']){
+  if(w.startsWith(p)&&w.length>p.length+1){const r=w.slice(p.length);if(r in WORDS)return {k:WORDS[r]};if(r in NUMW)return {n:NUMW[r]};}
+ }
+ return null;
+}
+function parse(text){
+ const out=[];
+ const parts=text.match(/\d+|[^\s\d،,.؟?!:;]+/g)||[];
+ for(const raw of parts){
+  const w=norm(raw);
+  if(/^\d+$/.test(w)){
+   const v=+w;
+   if(v<=10)out.push({t:raw,n:v});
+   else [...w].forEach((d,i)=>out.push({t:i?d:raw,n:+d,part:true}));
+   continue;
+  }
+  const m=lookup(w);
+  if(m&&m.k)out.push({t:raw,s:m.k});
+  else if(m)out.push({t:raw,n:m.n});
+  else out.push({t:raw,skip:true});
+ }
+ return out;
+}
+
+// ---- avatar ----
+const NS='http://www.w3.org/2000/svg';
+function mkHand(g,flip){
+ const palm=document.createElementNS(NS,'rect');
+ palm.setAttribute('x',-21.5);palm.setAttribute('y',-17);palm.setAttribute('width',43);palm.setAttribute('height',38);palm.setAttribute('rx',13);palm.setAttribute('fill','var(--skin)');palm.setAttribute('stroke','var(--nail)');palm.setAttribute('stroke-width','1.5');
+ g.appendChild(palm);
+ const fingers=[];
+ const xs=[-15,-5,5,15];
+ const th=document.createElementNS(NS,'rect');
+ th.setAttribute('x',-4.5);th.setAttribute('y',-26);th.setAttribute('width',9);th.setAttribute('height',26);th.setAttribute('rx',4.5);th.setAttribute('fill','var(--skin)');th.setAttribute('stroke','var(--nail)');th.setAttribute('stroke-width','1.5');
+ const tg=document.createElementNS(NS,'g');tg.appendChild(th);g.appendChild(tg);
+ fingers.push({g:tg,base:`translate(${flip?-21:21},4) rotate(${flip?-55:55})`});
+ xs.forEach((x,i)=>{
+  const r=document.createElementNS(NS,'rect');
+  const h=[29,33,31,24][i];
+  r.setAttribute('x',-4.5);r.setAttribute('y',-h);r.setAttribute('width',9);r.setAttribute('height',h);r.setAttribute('rx',4.5);r.setAttribute('fill','var(--skin)');
+  r.setAttribute('stroke','var(--nail)');r.setAttribute('stroke-width','1.5');
+  const fg=document.createElementNS(NS,'g');fg.appendChild(r);g.appendChild(fg);
+  fingers.push({g:fg,base:`translate(${flip?-x:x},-15)`});
+ });
+ return fingers;
+}
+const H={R:{g:$('handR'),pos:[...REST.R],tgt:[...REST.R],f:[1,1,1,1,1].map(()=>1),ft:[1,1,1,1,1]},
+         L:{g:$('handL'),pos:[...REST.L],tgt:[...REST.L],f:[1,1,1,1,1].map(()=>1),ft:[1,1,1,1,1]}};
+H.R.fingers=mkHand(H.R.g,false);H.L.fingers=mkHand(H.L.g,true);
+let motion=null,mStart=0,mDur=1200;
+
+function off(side,t,p){
+ const m=motion;if(!m)return [0,0];
+ const s=Math.sin;
+ if(m==='write'&&side==='R')return [10*s(t*9),3*s(t*18)];
+ if(m==='downR'&&side==='R')return [0,40*p];
+ if(m==='bounce')return [0,6*s(t*10)];
+ if(m==='sweep'&&side==='R')return [-50*p,10*p];
+ if(m==='rub'&&side==='R')return [3*s(t*22),0];
+ if(m==='forward'&&side==='R')return [-25*p,60*p];
+ if(m==='wave'&&side==='R')return [12*s(t*9),0];
+ if(m==='nod'&&side==='R')return [0,9*s(t*9)];
+ if(m==='wag'&&side==='R')return [11*s(t*10),0];
+ if(m==='point'&&side==='R')return [0,-6*p];
+ if(m==='pull'&&side==='R')return [-6*p,30*p];
+ return [0,0];
+}
+function draw(now){
+ const t=now/1000,p=Math.min(1,(now-mStart)/mDur);
+ for(const side of ['R','L']){
+  const h=H[side];
+  h.pos[0]+=(h.tgt[0]-h.pos[0])*.2;h.pos[1]+=(h.tgt[1]-h.pos[1])*.2;
+  const [dx,dy]=off(side,t,p);
+  const x=h.pos[0]+dx,y=h.pos[1]+dy;
+  h.g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
+  h.fingers.forEach((fi,i)=>{
+   let tg=h.ft[i];
+   if(motion==='wiggle')tg=0.55+0.45*Math.sin(t*12+i);
+   h.f[i]+=(tg-h.f[i])*.25;
+   fi.g.setAttribute('transform',`${fi.base} scale(1,${(0.28+0.72*h.f[i]).toFixed(2)})`);
+  });
+  const [sx,sy]=SH[side];
+  const ex=sx+(side==='R'?-28:28),ey=sy+70;
+  $(side==='R'?'armR':'armL').setAttribute('d',`M${sx} ${sy} Q${ex} ${ey} ${x.toFixed(1)} ${(y+14).toFixed(1)}`);
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+function pose(R,L,rf,lf,m){
+ H.R.tgt=[...R];H.L.tgt=[...L];H.R.ft=[...rf];H.L.ft=[...lf];motion=m||null;mStart=performance.now();
+}
+function face(f){
+ const up=f==='q'?-5:0;
+ $('browR').setAttribute('transform',`translate(0,${up})`);$('browL').setAttribute('transform',`translate(0,${up})`);
+ $('mouth').setAttribute('d',f==='q'?'M142 113 Q150 106 158 113 Q150 121 142 113':f==='smile'?'M136 110 Q150 124 164 110':'M140 113 Q150 117 160 113');
+}
+function rest(){pose(REST.R,REST.L,F,F,null);face('');}
+function numPose(n){
+ const cnt=k=>[0,1,2,3,4].map(i=>i<k?1:0);
+ // fingers order: thumb,index,middle,ring,pinky ; counting from index then thumb last
+ const order=k=>{const a=[0,0,0,0,0];const seq=[1,2,3,4,0];for(let i=0;i<k;i++)a[seq[i]]=1;return a;};
+ if(n<=5)pose([128,176],REST.L,order(n),F,null);
+ else pose([118,176],[182,176],order(5),order(n-5),null);
+}
+
+const cap=$('cap'),chips=$('chips');
+let timer=null,seq=[],idx=0;
+function speed(){return +$('speed').value||1;}
+function renderChips(){
+ chips.textContent='';
+ seq.forEach((s,i)=>{const c=document.createElement('span');c.className='chip '+(s.skip?'skip':'sign')+(i===idx?' now':(idx>=0&&i<idx?' done':''));c.textContent=s.t;chips.appendChild(c);});
+}
+function setCap(big,small){cap.textContent=big;if(small){const e=document.createElement('small');e.textContent=small;cap.appendChild(e);}}
+function step(){
+ if(idx>=seq.length){rest();setCap('انتهت الجملة','اضغط «اعرض بالإشارة» للإعادة');idx=-1;renderChips();return;}
+ const s=seq[idx];renderChips();
+ let dur=1300;
+ $('gv').hidden=true;
+ if(s.skip){setCap(s.t,'لا توجد إشارة لهذه الكلمة بعد');rest();dur=700;}
+ else if(s.n!==undefined){numPose(s.n);face('');setCap(String(s.n),s.part?'رقم من عدد أكبر':'رقم بعدد الأصابع (تجريبي)');}
+ else{const g=SIGNS[s.s];
+  if(g.video){const v=$('gv');v.src=g.video;v.hidden=false;v.play().catch(()=>{});setCap(g.ar,'تسجيل إشارة');}
+  else{$('gv').hidden=true;pose(g.R,g.L,g.rf,g.lf,g.m);face(g.q?'q':g.smile?'smile':'');mDur=1100/speed();setCap(g.ar,'إشارة تجريبية للتوضيح');}}
+ idx++;timer=setTimeout(step,dur/speed());
+}
+function play(){
+ clearTimeout(timer);
+ seq=parse($('said').value);idx=0;
+ if(!seq.length){setCap('اكتب جملة أولاً');return;}
+ step();
+}
+function stopPlay(){clearTimeout(timer);rest();idx=-1;renderChips();setCap('توقف العرض');}
+$('play').addEventListener('click',play);
+$('stop').addEventListener('click',()=>{demoStop();stopPlay();});
+document.querySelectorAll('.ex').forEach(b=>b.addEventListener('click',()=>{$('said').value=b.dataset.t;play();}));
+$('said').addEventListener('keydown',e=>{if(e.key==='Enter')play();});
+
+// ---- full demo dialogue for a demo video: seller speaks, avatar signs, customer answers with tiles ----
+let demoT=[];
+function demoStop(){demoT.forEach(clearTimeout);demoT=[];}
+function at(ms,f){demoT.push(setTimeout(f,ms));}
+$('demo').addEventListener('click',()=>{
+ demoStop();tab(1);
+ const line='مرحبا، حسابك 7 وعندك خصم اليوم فيصبح 5';
+ $('said').value=line;play();
+ const dur=parse(line).reduce((a,t)=>a+(t.skip?700:1300),0)/speed()+900;
+ at(dur,()=>{tab(2);words=[];showSent();});
+ at(dur+900,()=>{words.push('شكراً');showSent();});
+ at(dur+1900,()=>{words.push('أريد هذا');showSent();});
+ at(dur+2900,()=>{$('say').click();});
+});
+
+// ---- voice input: Claude dictation first, browser speech second ----
+let dict=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micBtn=$('mic'),micMsg=$('micMsg');
+let listening=false,rec=null;
+if(SR)micBtn.hidden=false;
+window.claude?.use?.('dictation').then(d=>{if(d){dict=d;micBtn.hidden=false;
+ d.onPartial(({text})=>{micMsg.textContent='أسمعك: '+text;});
+ d.onFinal(({text})=>{const i=$('said');i.value=(listening&&i.dataset.fresh?'':i.value+' ')+text;i.dataset.fresh='';i.value=i.value.trim();});
+ d.onState(({state})=>{listening=state==='listening';micBtn.textContent=listening?'أنهِ الكلام':'تكلّم';if(!listening&&$('said').value.trim()){micMsg.textContent='';play();}});
+}}).catch(()=>{});
+micBtn.addEventListener('click',()=>{
+ if(dict){
+  if(listening){dict.stop().catch(()=>{});return;}
+  $('said').value='';$('said').dataset.fresh='';
+  dict.start().catch(e=>{micMsg.textContent=(e&&e.code)==='not_granted'?'الميكروفون غير مسموح هنا، اكتب الجملة بدلاً منه.':'تعذّر تشغيل الميكروفون، اكتب الجملة.';});
+  return;
+ }
+ if(!SR)return;
+ if(listening&&rec){rec.stop();return;}
+ rec=new SR();rec.lang='ar-IQ';rec.interimResults=true;rec.continuous=false;
+ rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;$('said').value=s;micMsg.textContent='أسمعك: '+s;};
+ rec.onerror=e=>{micMsg.textContent=(e.error==='not-allowed'||e.error==='audio-capture')?'الميكروفون غير متاح هنا، اكتب الجملة بدلاً منه.':'لم أسمع شيئاً، جرّب مرة أخرى.';};
+ rec.onend=()=>{listening=false;micBtn.textContent='تكلّم';if($('said').value.trim())play();};
+ try{rec.start();listening=true;micBtn.textContent='أنهِ الكلام';micMsg.textContent='تكلّم الآن بالعربية';}catch(e){micMsg.textContent='تعذّر تشغيل الميكروفون.';}
+});
+
+// ---- tabs ----
+function tab(n){
+ $('p1').hidden=n!==1;$('p2').hidden=n!==2;
+ $('tab1').classList.toggle('on',n===1);$('tab2').classList.toggle('on',n===2);
+ $('tab1').setAttribute('aria-selected',n===1);$('tab2').setAttribute('aria-selected',n===2);
+ try{localStorage.setItem('sl-tab',n);}catch(e){}
+}
+$('tab1').addEventListener('click',()=>tab(1));
+$('tab2').addEventListener('click',()=>{tab(2);});
+try{if(localStorage.getItem('sl-tab')==='2')tab(2);}catch(e){}
+
+// ---- deaf → hearing ----
+const PHR=['مرحباً','كم الحساب؟','هل يوجد خصم؟','أريد هذا','شكراً','نعم','لا','انتظر قليلاً','دينار','أعد من فضلك'];
+const tiles=$('tiles'),sent=$('sent');
+let words=[];
+function showSent(){sent.textContent=words.join(' ');}
+sent.addEventListener('input',()=>{const t=sent.textContent.trim();words=t?[t]:[];});
+PHR.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.addEventListener('click',()=>{words.push(p);showSent();});tiles.appendChild(b);});
+$('back').addEventListener('click',()=>{words.pop();showSent();});
+$('clear').addEventListener('click',()=>{words=[];showSent();});
+
+let tts=null;
+window.claude?.use?.('tts').then(t=>{tts=t;}).catch(()=>{});
+$('say').addEventListener('click',async()=>{
+ const text=sent.textContent.trim();const msg=$('ttsMsg');
+ if(!text){msg.textContent='اختر كلمة أو أظهر رقماً أولاً.';return;}
+ msg.textContent='';
+ if(tts){try{await tts.speak(text,{language:'ar'});return;}catch(e){}}
+ if('speechSynthesis' in window){
+  const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';
+  const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+ }else msg.textContent='النطق غير متاح في هذا المتصفح، فالجملة ظاهرة مكتوبة.';
+});
+
+// finger counting with MediaPipe hand landmarks (runs in the browser)
+const vid=$('vid'),cv=$('cv'),ctx=cv.getContext('2d'),camMsg=$('camMsg');
+let lm=null,stream=null,raf=0,lastV=null,since=0,committed=null;
+const d2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function countHand(p){
+ let n=0;
+ for(const [tip,pip] of [[8,6],[12,10],[16,14],[20,18]])if(d2(p[tip],p[0])>d2(p[pip],p[0])*1.15)n++;
+ if(d2(p[4],p[17])>d2(p[2],p[17])*1.3&&d2(p[4],p[5])>d2(p[3],p[5])*1.1)n++;
+ return n;
+}
+const LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function loop(){
+ if(!stream)return;
+ if(vid.readyState>=2){
+  cv.width=vid.videoWidth;cv.height=vid.videoHeight;
+  const r=lm.detectForVideo(vid,performance.now());
+  ctx.clearRect(0,0,cv.width,cv.height);
+  let total=null;
+  if(r.landmarks&&r.landmarks.length){
+   total=0;
+   for(const p of r.landmarks){
+    total+=countHand(p);
+    ctx.strokeStyle='#ff6b4a';ctx.lineWidth=4;
+    for(const [a,b] of LINKS){ctx.beginPath();ctx.moveTo(p[a].x*cv.width,p[a].y*cv.height);ctx.lineTo(p[b].x*cv.width,p[b].y*cv.height);ctx.stroke();}
+    ctx.fillStyle='#fff';for(const q of p){ctx.beginPath();ctx.arc(q.x*cv.width,q.y*cv.height,4,0,7);ctx.fill();}
+   }
+  }
+  const cs=$('cstat');cs.hidden=false;cs.textContent=total===null?'لا أرى يداً':(total===committed?'أُضيف الرقم':'أرى يداً… اثبت');
+  const now=performance.now();
+  if(total!==lastV){lastV=total;since=now;}
+  $('num').textContent=total===null?'–':String(total);
+  const prog=total===null||total===committed?0:Math.min(1,(now-since)/1000);
+  $('hold').style.width=(prog*100)+'%';
+  if(total!==null&&total!==committed&&prog>=1){committed=total;words.push(String(total));showSent();}
+  if(total===null)committed=null;
+ }
+ raf=requestAnimationFrame(loop);
+}
+async function camOn(){
+ camMsg.hidden=false;camMsg.textContent='جارٍ التحميل…';$('camOn').disabled=true;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+ }catch(e){
+  stream=null;$('camOn').disabled=false;
+  camMsg.textContent='الكاميرا غير متاحة هنا. يمكنك استعمال الجمل الجاهزة بجانبها.';return;
+ }
+ vid.srcObject=stream;await vid.play().catch(()=>{});
+ if(!lm){
+  try{
+   camMsg.textContent='جارٍ تحميل نموذج تتبع اليد (نحو 22 ميغابايت)…';
+   // local copy first (when the folder is hosted with its vendor files), then the public CDN
+   const SRC=[
+    {js:new URL('./vendor/vision_bundle.mjs',location.href).href,wasm:new URL('./vendor/wasm',location.href).href,model:new URL('./vendor/hand_landmarker.task',location.href).href},
+    {js:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/vision_bundle.mjs',wasm:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/wasm',model:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'}
+   ];
+   let err=null;
+   for(const s of SRC){
+    try{
+     const {FilesetResolver,HandLandmarker}=await import(s.js);
+     const fs=await FilesetResolver.forVisionTasks(s.wasm);
+     const opts=d=>({baseOptions:{modelAssetPath:s.model,delegate:d},runningMode:'VIDEO',numHands:2});
+     try{lm=await HandLandmarker.createFromOptions(fs,opts('GPU'));}catch(e){lm=await HandLandmarker.createFromOptions(fs,opts('CPU'));}
+     break;
+    }catch(e){err=e;lm=null;}
+   }
+   if(!lm)throw err||new Error('no model');
+  }catch(e){
+   camMsg.textContent='تعذّر تحميل نموذج تتبع اليد في هذه الصفحة، لأنها لا تسمح بتحميل ملفات من مواقع أخرى. يعمل تتبع اليد حين تُرفع نسخة الملفات كاملة إلى موقع مجاني. الجمل الجاهزة ما زالت تعمل.';
+   stopCam(false);return;
+  }
+ }
+ camMsg.hidden=true;$('camOff').disabled=false;lastV=null;committed=null;
+ loop();
+}
+function stopCam(resetMsg=true){
+ cancelAnimationFrame(raf);
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=null;vid.srcObject=null;ctx.clearRect(0,0,cv.width,cv.height);
+ $('cstat').hidden=true;$('camOn').disabled=false;$('camOff').disabled=true;$('num').textContent='–';$('hold').style.width='0';
+ if(resetMsg){camMsg.hidden=false;camMsg.textContent='الكاميرا متوقفة.';}
+}
+$('camOn').addEventListener('click',camOn);
+$('camOff').addEventListener('click',()=>stopCam());
+
+rest();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
